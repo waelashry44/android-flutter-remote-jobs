@@ -49,6 +49,8 @@ section.box{background:#fff;border:1px solid var(--line);border-radius:16px;padd
 <p>وظائف Senior Android / Flutter ريموت: عالمي أو مقيد بالسعودية أو مصر فقط. بيتحدث يوميًا تلقائيًا، واختياراتك بتتحفظ على جهازك.</p>
 <p id="updated"></p>
 <div class="progress"><i id="prog"></i></div>
+<p id="extra"></p>
+<div class="chips"><button class="chip" id="export">تصدير اختياراتي</button><label class="chip">استيراد اختيارات<input type="file" id="import" accept="application/json" hidden></label></div>
 </header>
 <div class="stats" id="stats"></div>
 <div class="bar">
@@ -71,17 +73,20 @@ const KEY='af-jobs-choices-v1';
 let data={jobs:[],logs:[],sources:[],excluded_examples:[]};
 let choices=JSON.parse(localStorage.getItem(KEY)||'{}');
 let filter='all';
-const filters=[['all','الكل'],['new','🆕 جديد اليوم'],['applied','قدّمت'],['pending','لسه ما قدّمتش'],['top','قدّم أولاً']];
+const filters=[['all','الكل'],['new','🆕 جديد اليوم'],['applied','قدّمت'],['pending','لسه ما قدّمتش'],['top','قدّم أولاً'],['follow','⏰ يحتاج متابعة']];
 const $=id=>document.getElementById(id);
 function save(){localStorage.setItem(KEY,JSON.stringify(choices))}
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function applied(j){return !!(choices[j.url]&&choices[j.url].applied)}
+function needsFollow(j){const c=choices[j.url]||{};return c.applied&&(!c.status||c.status==='قدّمت')&&c.date&&(Date.now()-new Date(c.date))/864e5>=7}
+function appliedThisWeek(j){const c=choices[j.url]||{};return c.applied&&c.date&&(Date.now()-new Date(c.date))/864e5<7}
 function render(){
  const jobs=data.jobs;
- const stats=[['all',jobs.length,'إجمالي الوظائف'],['new',jobs.filter(j=>j.is_new).length,'جديد اليوم'],['applied',jobs.filter(applied).length,'قدّمت'],['pending',jobs.filter(j=>!applied(j)).length,'لسه'],['top',jobs.filter(j=>j.priority==='قدّم أولاً').length,'قدّم أولاً']];
+ const stats=[['all',jobs.length,'إجمالي الوظائف'],['new',jobs.filter(j=>j.is_new).length,'جديد اليوم'],['applied',jobs.filter(applied).length,'قدّمت'],['pending',jobs.filter(j=>!applied(j)).length,'لسه'],['top',jobs.filter(j=>j.priority==='قدّم أولاً').length,'قدّم أولاً'],['follow',jobs.filter(needsFollow).length,'⏰ يحتاج متابعة']];
  $('stats').innerHTML=stats.map(s=>`<div class="stat ${filter===s[0]?'on':''}" data-f="${s[0]}"><b>${s[1]}</b><span>${s[2]}</span></div>`).join('');
  $('chips').innerHTML=filters.map(f=>`<button class="chip ${filter===f[0]?'on':''}" data-f="${f[0]}">${f[1]}</button>`).join('');
  document.querySelectorAll('[data-f]').forEach(e=>e.onclick=()=>{filter=e.dataset.f;render()});
+ $('extra').textContent=`قدّمت هذا الأسبوع: ${jobs.filter(appliedThisWeek).length} • مقابلات/عروض: ${jobs.filter(j=>['مقابلة','عرض'].includes((choices[j.url]||{}).status)).length}`;
  $('prog').style.width=(jobs.length?jobs.filter(applied).length/jobs.length*100:0)+'%';
  const q=$('q').value.trim().toLowerCase(),tr=$('track').value,sc=$('scope').value;
  let list=jobs.filter(j=>{
@@ -89,6 +94,7 @@ function render(){
   if(filter==='applied'&&!applied(j))return false;
   if(filter==='pending'&&applied(j))return false;
   if(filter==='top'&&j.priority!=='قدّم أولاً')return false;
+  if(filter==='follow'&&!needsFollow(j))return false;
   if(tr&&j.track!==tr)return false;
   if(sc&&j.scope!==sc)return false;
   if(q&&!(j.title+' '+j.company+' '+j.why+' '+j.location).toLowerCase().includes(q))return false;
@@ -100,12 +106,14 @@ function render(){
   return `<article class="card ${c.applied?'applied':''}">
   <div class="top"><div class="ring" style="--p:${j.match}"><i>${j.match}%</i></div>
   <div><h2>${esc(j.title)}</h2><div class="co">${esc(j.company)}</div></div></div>
-  <div class="badges">${j.is_new?'<span class="badge new">🆕 جديد اليوم</span>':''}<span class="badge">${esc(j.track)}</span><span class="badge">${esc(j.scope)}</span><span class="badge">${esc(j.priority)}</span><span class="badge">${esc(j.listing_status||'مفتوح')}</span></div>
+  <div class="badges">${j.is_new?'<span class="badge new">🆕 جديد اليوم</span>':''}${needsFollow(j)?'<span class="badge new">⏰ يحتاج متابعة</span>':''}<span class="badge">${esc(j.track)}</span><span class="badge">${esc(j.scope)}</span><span class="badge">${esc(j.priority)}</span><span class="badge">${esc(j.listing_status||'مفتوح')}</span></div>
   <div class="meta">📍 ${esc(j.location)}<br>🧑‍💻 ${esc(j.experience)}<br>💰 ${esc(j.salary)}<br>🗓️ ${esc(j.posted)}<br>المصدر: ${esc(j.source)}</div>
   <details><summary>ليه مناسبة والفجوات وطريقة التقديم</summary>
   <p><b>ليه مناسبة:</b> ${esc(j.why)}</p><p><b>الفجوات/تنبيه:</b> ${esc(j.gaps)}</p><p><b>طريقة التقديم:</b> ${esc(j.apply)}</p></details>
   <div class="actions"><a class="apply" href="${esc(j.url)}" target="_blank" rel="noopener">قدّم الآن ↗</a>
   <label class="chk"><input type="checkbox" data-url="${esc(j.url)}" ${c.applied?'checked':''}> قدّمت</label>
+  <a class="chip" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(j.title+' — '+j.company+'\n'+j.url)}">مشاركة واتساب</a>
+  <button class="chip" data-copy="${esc(j.title)} — ${esc(j.company)} ${esc(j.url)}">نسخ ملخص</button>
   <select data-status="${esc(j.url)}">${['لم أقدّم بعد','قدّمت','مقابلة','عرض','مرفوض'].map(s=>`<option ${c.status===s?'selected':''}>${s}</option>`).join('')}</select></div>
   <textarea class="notes" data-notes="${esc(j.url)}" rows="2" placeholder="ملاحظاتك (بتتحفظ على جهازك)">${esc(c.notes||'')}</textarea>
   </article>`}).join(''):'<div class="empty">مفيش وظائف مطابقة للفلتر ده.</div>';
@@ -113,6 +121,7 @@ function render(){
   const u=e.dataset.url;choices[u]={...(choices[u]||{}),applied:e.checked,status:e.checked?'قدّمت':'لم أقدّم بعد',date:e.checked?new Date().toISOString().slice(0,10):null};save();render()});
  document.querySelectorAll('[data-status]').forEach(e=>e.onchange=()=>{
   const u=e.dataset.status;choices[u]={...(choices[u]||{}),status:e.value,applied:e.value!=='لم أقدّم بعد'};save();render()});
+ document.querySelectorAll('[data-copy]').forEach(e=>e.onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(e.dataset.copy);e.textContent='اتنسخ ✓'});
  document.querySelectorAll('[data-notes]').forEach(e=>e.oninput=()=>{
   const u=e.dataset.notes;choices[u]={...(choices[u]||{}),notes:e.value};save()});
  $('logs').innerHTML=(data.logs||[]).map(l=>`<div>🗓️ ${esc(l.date)} — جديد: ${l.new_jobs}، مغلق: ${l.closed_jobs}. ${esc(l.notes||'')}</div>`).join('');
@@ -120,6 +129,8 @@ function render(){
 }
 ['q','track','scope','sort'].forEach(id=>$(id).addEventListener('input',render));
 $('clear').onclick=()=>{filter='all';$('q').value='';$('track').value='';$('scope').value='';render()};
+$('export').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(choices,null,1)],{type:'application/json'}));a.download='my-job-choices.json';a.click()};
+$('import').onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{choices={...choices,...JSON.parse(t)};save();render()})};
 fetch('jobs.json?v='+Date.now()).then(r=>r.json()).then(d=>{data=d;$('updated').textContent='آخر تحديث: '+d.updated;render()})
 .catch(()=>{$('list').innerHTML='<div class="empty">تعذر تحميل الوظائف، حدّث الصفحة.</div>'});
 </script>
