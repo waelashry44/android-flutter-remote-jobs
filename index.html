@@ -64,7 +64,7 @@ section.box{background:#fff;border:1px solid var(--line);border-radius:16px;padd
 <p id="updated"></p>
 <div class="progress"><i id="prog"></i></div>
 <p id="extra"></p>
-<div class="chips"><button class="chip" id="export">تصدير اختياراتي</button><label class="chip">استيراد اختيارات<input type="file" id="import" accept="application/json" hidden></label></div>
+<div class="chips"><button class="chip" id="export">تصدير اختياراتي</button><button class="chip" id="lock">🔒 قفل</button><label class="chip">استيراد اختيارات<input type="file" id="import" accept="application/json" hidden></label></div>
 </header>
 <div class="stats" id="stats"></div>
 <div class="bar">
@@ -146,26 +146,42 @@ $('clear').onclick=()=>{filter='all';$('q').value='';$('track').value='';$('scop
 $('export').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(choices,null,1)],{type:'application/json'}));a.download='my-job-choices.json';a.click()};
 $('import').onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{choices={...choices,...JSON.parse(t)};save();render()})};
 
-async function decryptData(pw){
- const r=await fetch('data.enc.json?v='+Date.now()); const d=await r.json();
- const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
- const km=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);
- const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:b64(d.salt),iterations:d.iter,hash:'SHA-256'},km,{name:'AES-GCM',length:256},false,['decrypt']);
- const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(d.iv)},key,b64(d.ct));
+
+const b64d=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+async function fetchEnc(){const r=await fetch('data.enc.json?v='+Date.now());return r.json()}
+async function decryptWith(key,d){
+ const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:b64d(d.iv)},key,b64d(d.ct));
  return JSON.parse(new TextDecoder().decode(plain));
 }
-async function tryUnlock(pw,quiet){
- try{
-  const d=await decryptData(pw);
-  data=d; sessionStorage.setItem('jobs-pw',pw);
-  document.getElementById('gate').style.display='none';
-  $('updated').textContent='آخر تحديث: '+d.updated; render();
- }catch(e){ if(!quiet) $('gateErr').textContent='كلمة السر غير صحيحة'; }
+async function deriveKey(pw,d){
+ const km=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);
+ return crypto.subtle.deriveKey({name:'PBKDF2',salt:b64d(d.salt),iterations:d.iter,hash:'SHA-256'},km,{name:'AES-GCM',length:256},true,['decrypt']);
 }
-$('unlock').onclick=()=>tryUnlock($('pw').value,false);
-$('pw').addEventListener('keydown',e=>{if(e.key==='Enter')tryUnlock($('pw').value,false)});
-const savedPw=sessionStorage.getItem('jobs-pw');
-if(savedPw) tryUnlock(savedPw,true);
+function showData(d){
+ data=d; document.getElementById('gate').style.display='none';
+ $('updated').textContent='آخر تحديث: '+d.updated; render();
+}
+async function tryUnlock(pw){
+ try{
+  const d=await fetchEnc(); const key=await deriveKey(pw,d);
+  const obj=await decryptWith(key,d);
+  const jwk=await crypto.subtle.exportKey('jwk',key);
+  localStorage.setItem('jobs-key-v1',JSON.stringify(jwk));
+  showData(obj);
+ }catch(e){ $('gateErr').textContent='كلمة السر غير صحيحة'; }
+}
+async function autoUnlock(){
+ const saved=localStorage.getItem('jobs-key-v1');
+ if(!saved) return;
+ try{
+  const key=await crypto.subtle.importKey('jwk',JSON.parse(saved),{name:'AES-GCM',length:256},true,['decrypt']);
+  showData(await decryptWith(key,await fetchEnc()));
+ }catch(e){ localStorage.removeItem('jobs-key-v1'); }
+}
+$('unlock').onclick=()=>tryUnlock($('pw').value);
+$('pw').addEventListener('keydown',e=>{if(e.key==='Enter')tryUnlock($('pw').value)});
+autoUnlock();
+document.getElementById('lock').onclick=()=>{localStorage.removeItem('jobs-key-v1');location.reload()};
 
 </script>
 </body>
