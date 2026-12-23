@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22",
+ "updated": "2026-12-23",
  "profile": "Senior Android / Flutter Developer مقيم في السعودية، يفضّل الريموت من أي مكان. مقبول: ريموت عالمي/بدون تحديد دولة، أو مقيد بالسعودية أو مصر فقط. مستبعد: ريموت مقيد بدولة أخرى محددة، حضوري، Junior، بدون راتب نقدي.",
  "jobs": [
   {
@@ -19,7 +19,7 @@
    "url": "https://himalayas.app/companies/finbyte-gmbh/jobs/senior-android-developer-100-remote-6-months-fixed-contract?utm_source=api",
    "why": "ريموت من السعودية صراحة، Kotlin وJetpack Compose وCoroutines/Flow في منتج FinTech",
    "added_date": "2026-12-22",
-   "is_new": true,
+   "is_new": false,
    "listing_status": "مفتوح"
   },
   {
@@ -39,7 +39,7 @@
    "url": "https://www.drjobpro.com/egypt/jobs/senior-mobile-developer-flutter-cairo-ok-tamam-group-MWMR87AZ27XLXDX",
    "why": "Senior Flutter ريموت من مصر بمعمارية قابلة للتوسع، وده نطاق مقبول صراحة",
    "added_date": "2026-12-22",
-   "is_new": true,
+   "is_new": false,
    "listing_status": "مفتوح"
   },
   {
@@ -59,7 +59,7 @@
    "url": "https://himalayas.app/companies/m365consult/jobs/senior-android-developer-kotlin-multiplatform-ai-coding-6549575910",
    "why": "دور دائم طويل الأجل، Android/Kotlin/KMP وملكية كاملة للموبايل وأدوات AI",
    "added_date": "2026-12-22",
-   "is_new": true,
+   "is_new": false,
    "listing_status": "مفتوح"
   },
   {
@@ -79,7 +79,7 @@
    "url": "https://remotive.com/remote/jobs/software-development/senior-flutter-developer-6951324",
    "why": "Flutter/Dart حديث وCI/CD وفريق عالمي، وبدون قيد دولة مذكور",
    "added_date": "2026-12-22",
-   "is_new": true,
+   "is_new": false,
    "listing_status": "مفتوح"
   },
   {
@@ -99,6 +99,26 @@
    "url": "mailto:jobs@jobshubeg.com?subject=Senior%20Flutter%20Developer%20%E2%80%93%20Remote&body=Hello%2C%0A%0AI%20am%20applying%20for%20the%20Senior%20Flutter%20Developer%20%28Remote%29%20role.%0A%0ACurrent%20salary%3A%0AExpected%20salary%3A%0AHours%20available%20per%20day%20%2B%20time%20zone%3A%0ANotice%20period%3A%0AGitHub%20/%20portfolio%20/%20App%20Store%20links%3A%0A%0ACV%20attached.%0A",
    "why": "مشروع سعودي وريموت من أي مكان، Flutter/Dart وREST وPush وQR/GPS وOffline وRTL ونشر المتاجر",
    "added_date": "2026-12-22",
+   "is_new": false,
+   "listing_status": "مفتوح"
+  },
+  {
+   "match": 86,
+   "track": "Mobile",
+   "scope": "عالمي",
+   "title": "Senior Mobile Developer (Android / Flutter)",
+   "company": "Proxify",
+   "location": "ريموت EMEA — منطقة زمنية CET ±3 ساعات (تشمل السعودية)",
+   "experience": "5+ سنوات Android/Flutter",
+   "salary": "غير معلن — دفع شهري ثابت عبر Proxify",
+   "posted": "إعلان حي عند فحص 23 ديسمبر 2026 (منذ نحو 3 أيام)",
+   "source": "LinkedIn",
+   "url": "https://www.linkedin.com/jobs/view/senior-mobile-developer-android-flutter-at-proxify-4283175501",
+   "apply": "تقديم مباشر من إعلان LinkedIn",
+   "why": "قيد منطقة زمنية فقط لا دولة، والسعودية داخل النطاق؛ Flutter/Dart وKotlin ونشر تطبيقات إنتاجية",
+   "gaps": "عقد عبر شبكة Proxify لعميل غير مسمى، وReact Native مذكورة ضمن must-have رغم تركيز Flutter/Android",
+   "priority": "قدّم أولاً",
+   "added_date": "2026-12-23",
    "is_new": true,
    "listing_status": "مفتوح"
   },
@@ -119,7 +139,7 @@
    "url": "https://www.remotejobguru.com/jobs/senior-native-android-mobile-engineer-2916763",
    "why": "Kotlin أصلي وتجربة عربية RTL وREST/GraphQL، ومقبول لأنه نطاق مصر",
    "added_date": "2026-12-22",
-   "is_new": true,
+   "is_new": false,
    "listing_status": "مفتوح"
   },
   {
@@ -139,7 +159,7 @@
    "url": "https://remotenex.us/remote-jobs/hiring-now-sr-flutter-developer",
    "why": "ملكية معمارية Flutter عبر موبايل وويب وCI/CD ونشر متاجر",
    "added_date": "2026-12-22",
-   "is_new": true,
+   "is_new": false,
    "listing_status": "مفتوح"
   },
   {
@@ -159,6 +179,26 @@
    "url": "https://remotive.com/remote/jobs/software-development/senior-flutter-engineer-6905449",
    "why": "قيد منطقة زمنية فقط لا دولة، والسعودية داخل النطاق عمليًا",
    "added_date": "2026-12-22",
+   "is_new": false,
+   "listing_status": "مفتوح"
+  },
+  {
+   "match": 84,
+   "track": "Android",
+   "scope": "مصر",
+   "title": "Senior Android Developer",
+   "company": "BlackStone eIT",
+   "location": "ريموت — مصر فقط (Egypt +/- 0 hours)",
+   "experience": "Senior Android — Android SDK وREST وPush وCI",
+   "salary": "غير معلن",
+   "posted": "مفتوحة منذ 4 سبتمبر 2026 — آخر موعد 3 فبراير 2027",
+   "source": "Himalayas",
+   "url": "https://himalayas.app/companies/blackstone-eit/jobs/senior-android-developer",
+   "apply": "تقديم من رابط إعلان Himalayas",
+   "why": "Senior Android ريموت مقيد بمصر وهو نطاق مقبول، وشركة لها مكاتب في مصر والسعودية",
+   "gaps": "النص يركز Java أكثر من Kotlin، وقيد مصر قد يعني الإقامة في مصر — أكّد إمكان العمل من السعودية قبل التقديم",
+   "priority": "قدّم",
+   "added_date": "2026-12-23",
    "is_new": true,
    "listing_status": "مفتوح"
   },
@@ -179,7 +219,7 @@
    "url": "mailto:hr@knowteq-eg.com?subject=Senior%20Flutter%20Developer&body=Hello%2C%0A%0AI%20am%20applying%20for%20the%20Senior%20Flutter%20Developer%20role.%20CV%20attached.%0A",
    "why": "Senior Flutter ريموت لشركة مصرية، نطاق مقبول",
    "added_date": "2026-12-22",
-   "is_new": true,
+   "is_new": false,
    "listing_status": "مفتوح"
   },
   {
@@ -199,7 +239,7 @@
    "url": "https://remotive.com/remote/jobs/software-development/staff-mobile-engineer-6494052",
    "why": "قيادة تقنية موبايل وFlutter/Native على نطاق واسع وبدون قيد دولة",
    "added_date": "2026-12-22",
-   "is_new": true,
+   "is_new": false,
    "listing_status": "مفتوح"
   },
   {
@@ -219,7 +259,7 @@
    "url": "mailto:tech@royal-hr.com?subject=Android%20Developer%20%E2%80%93%20Kotlin&body=Hello%2C%0A%0AI%20am%20applying%20for%20the%20Android%20Developer%20%E2%80%93%20Kotlin%20%28Fully%20Remote%29%20role.%20CV%20attached.%0A",
    "why": "شركة سعودية وريموت كامل وWebRTC/HLS وREST/WebSocket/Firebase",
    "added_date": "2026-12-22",
-   "is_new": true,
+   "is_new": false,
    "listing_status": "مفتوح"
   },
   {
@@ -239,7 +279,7 @@
    "url": "https://www.takeoff-egypt.com/jobs/senior-mobile-developer-flutter-coorb-4773032c",
    "why": "FinTech سعودي وريموت وFlutter إنتاجي على المتاجر",
    "added_date": "2026-12-22",
-   "is_new": true,
+   "is_new": false,
    "listing_status": "مفتوح"
   },
   {
@@ -259,7 +299,7 @@
    "url": "https://getbadali.com/jobs/open/manatal%3Asaha%3A7XYXX395",
    "why": "إعلان جديد اليوم وFlutter/Firebase ومدفوعات Moyasar السعودية",
    "added_date": "2026-12-22",
-   "is_new": true,
+   "is_new": false,
    "listing_status": "مفتوح"
   },
   {
@@ -279,7 +319,7 @@
    "url": "https://remotive.com/remote/jobs/software-development/senior-android-developer-6576097",
    "why": "Kotlin/MVVM/Compose وخرائط، وبدون قيد دولة",
    "added_date": "2026-12-22",
-   "is_new": true,
+   "is_new": false,
    "listing_status": "مفتوح"
   },
   {
@@ -299,7 +339,7 @@
    "url": "https://workat.learntube.ai/tech/mobile-engineer?utm_source=naukri&utm_medium=jd&utm_campaign=senior-mobile-nov26",
    "why": "مسار واحد يكفي وريموت عالمي ومشاريع AI Labs",
    "added_date": "2026-12-22",
-   "is_new": true,
+   "is_new": false,
    "listing_status": "مفتوح"
   },
   {
@@ -319,7 +359,7 @@
    "url": "https://wellfound.com/jobs/5229565-flutter-developer-remote-work-ref-307178",
    "why": "ريموت من أي مكان صراحة ومشاريع عالمية",
    "added_date": "2026-12-22",
-   "is_new": true,
+   "is_new": false,
    "listing_status": "مفتوح"
   },
   {
@@ -339,7 +379,7 @@
    "url": "https://remotive.com/remote/jobs/software-development/senior-mobile-software-engineer-6254289",
    "why": "بدون قيد دولة ومسار Flutter/Android مقبول",
    "added_date": "2026-12-22",
-   "is_new": true,
+   "is_new": false,
    "listing_status": "مفتوح"
   },
   {
@@ -359,6 +399,26 @@
    "url": "https://biblesocietyegypt.com/jobs/senior-mobile-developer",
    "why": "فريق دولي ومنتج متعدد اللغات وRTL وCI/CD وOffline-first",
    "added_date": "2026-12-22",
+   "is_new": false,
+   "listing_status": "مفتوح"
+  },
+  {
+   "match": 68,
+   "track": "Flutter",
+   "scope": "عالمي",
+   "title": "Flutter Developer | Senior",
+   "company": "Yadda (BlancVPN)",
+   "location": "ريموت من أي مكان (باستثناء دول مذكورة ليست السعودية/مصر) — مواءمة CET مرنة",
+   "experience": "5+ سنوات موبايل، جزء كبير Flutter إنتاجي + Native",
+   "salary": "غير معلن",
+   "posted": "نُشرت 31 أغسطس 2026 ولسه مفتوحة عند فحص 22-23 ديسمبر 2026",
+   "source": "صفحة الشركة (Ashby)",
+   "url": "https://jobs.ashbyhq.com/yadda/c7d1a5f8-f65e-4747-bc3d-db827de866e1/application",
+   "apply": "تقديم مباشر من صفحة Ashby للشركة",
+   "why": "ريموت عالمي صراحة وSenior Flutter مع Native Android وملكية كاملة للعميل",
+   "gaps": "شرط أساسي: طلاقة روسية + إنجليزية B2+، وخبرة شبكات منخفضة المستوى (TCP/UDP/TLS/VPN) — لو الروسي مش متوفر فهي احتياطي فقط",
+   "priority": "احتياطي",
+   "added_date": "2026-12-23",
    "is_new": true,
    "listing_status": "مفتوح"
   }
@@ -369,6 +429,12 @@
    "new_jobs": 18,
    "closed_jobs": 0,
    "notes": "أول تجميعة وبدء الرصد اليومي."
+  },
+  {
+   "date": "2026-12-23",
+   "new_jobs": 3,
+   "closed_jobs": 0,
+   "notes": "أضيفت Proxify وBlackStone eIT وYadda/BlancVPN. أعيد فحص Luxoft (لسه بتوظف)؛ صفحة Finbyte على Himalayas لم تعرض الإعلان فلم تُعلّم مغلقة. استُبعد Tabby (أوروبا فقط) وFoodics (الأردن فقط)."
   }
  ],
  "sources": [
@@ -393,6 +459,8 @@
   "Sephora Senior Android: أمريكا فقط",
   "Delivery Hero/HungerStation Senior Android: سعودي الجنسية وحضوري الرياض",
   "BeyondMenu Senior Flutter: حضور دوري في القاهرة",
-  "LifeBonder Flutter: أسهم فقط بدون راتب نقدي"
+  "LifeBonder Flutter: أسهم فقط بدون راتب نقدي",
+  "Tabby Senior Flutter: ريموت من أوروبا فقط رغم وسم Worldwide",
+  "Foodics Senior Flutter: الأردن فقط"
  ]
 }
