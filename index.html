@@ -40,13 +40,27 @@ label.chk input{width:22px;height:22px;accent-color:var(--indigo)}
 .notes{width:100%;margin-top:10px;padding:10px;border:1px solid var(--line);border-radius:10px;font-family:inherit}
 section.box{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;margin-top:18px;line-height:1.9}
 .empty{text-align:center;color:var(--muted);padding:40px}
+
+#gate{position:fixed;inset:0;background:var(--bg);display:grid;place-items:center;z-index:50;padding:16px}
+#gate .box{background:#fff;border:1px solid var(--line);border-radius:18px;padding:28px;max-width:380px;width:100%;text-align:center}
+#gate input{width:100%;padding:12px;border:1px solid var(--line);border-radius:12px;font-size:16px;margin:14px 0;text-align:center}
+#gate button{width:100%;padding:12px;border:0;border-radius:12px;background:var(--indigo);color:#fff;font-size:16px;font-weight:700;cursor:pointer}
+#gateErr{color:#b3261e;min-height:22px}
 </style>
 </head>
 <body>
+<div id="gate"><div class="box">
+<h1 style="font-size:22px">🔒 صفحة خاصة</h1>
+<p style="color:var(--muted)">أدخل كلمة السر لعرض الوظائف</p>
+<input type="password" id="pw" placeholder="كلمة السر" autocomplete="current-password">
+<div id="gateErr"></div>
+<button id="unlock">فتح</button>
+</div></div>
+
 <div class="wrap">
 <header>
 <h1>رصد وظائف أندرويد وفلاتر 📱</h1>
-<p>وظائف Senior Android / Flutter ريموت: عالمي أو مقيد بالسعودية أو مصر فقط. بيتحدث يوميًا تلقائيًا، واختياراتك بتتحفظ على جهازك.</p>
+<p>وظائف Senior Android / Flutter ريموت: عالمي أو مقيد بالسعودية أو مصر فقط. بيتحدث تلقائيًا، واختياراتك بتتحفظ على جهازك.</p>
 <p id="updated"></p>
 <div class="progress"><i id="prog"></i></div>
 <p id="extra"></p>
@@ -125,14 +139,34 @@ function render(){
  document.querySelectorAll('[data-notes]').forEach(e=>e.oninput=()=>{
   const u=e.dataset.notes;choices[u]={...(choices[u]||{}),notes:e.value};save()});
  $('logs').innerHTML=(data.logs||[]).map(l=>`<div>🗓️ ${esc(l.date)} — جديد: ${l.new_jobs}، مغلق: ${l.closed_jobs}. ${esc(l.notes||'')}</div>`).join('');
- $('sources').innerHTML=`<p>المصادر: ${esc((data.sources||[]).join('، '))}</p><p>مستبعد عمدًا: ${esc((data.excluded_examples||[]).join('؛ '))}</p><p>نسبة المطابقة تقدير على ملف Senior Android/Flutter عام.</p>`;
+ $('sources').innerHTML=`<p>المصادر: ${esc((data.sources||[]).join('، '))}</p><p>مستبعد عمدًا: ${esc((data.excluded_examples||[]).join('؛ '))}</p><p>نسبة المطابقة تقديرية.</p>`;
 }
 ['q','track','scope','sort'].forEach(id=>$(id).addEventListener('input',render));
 $('clear').onclick=()=>{filter='all';$('q').value='';$('track').value='';$('scope').value='';render()};
 $('export').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(choices,null,1)],{type:'application/json'}));a.download='my-job-choices.json';a.click()};
 $('import').onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{choices={...choices,...JSON.parse(t)};save();render()})};
-fetch('jobs.json?v='+Date.now()).then(r=>r.json()).then(d=>{data=d;$('updated').textContent='آخر تحديث: '+d.updated;render()})
-.catch(()=>{$('list').innerHTML='<div class="empty">تعذر تحميل الوظائف، حدّث الصفحة.</div>'});
+
+async function decryptData(pw){
+ const r=await fetch('data.enc.json?v='+Date.now()); const d=await r.json();
+ const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+ const km=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);
+ const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:b64(d.salt),iterations:d.iter,hash:'SHA-256'},km,{name:'AES-GCM',length:256},false,['decrypt']);
+ const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(d.iv)},key,b64(d.ct));
+ return JSON.parse(new TextDecoder().decode(plain));
+}
+async function tryUnlock(pw,quiet){
+ try{
+  const d=await decryptData(pw);
+  data=d; sessionStorage.setItem('jobs-pw',pw);
+  document.getElementById('gate').style.display='none';
+  $('updated').textContent='آخر تحديث: '+d.updated; render();
+ }catch(e){ if(!quiet) $('gateErr').textContent='كلمة السر غير صحيحة'; }
+}
+$('unlock').onclick=()=>tryUnlock($('pw').value,false);
+$('pw').addEventListener('keydown',e=>{if(e.key==='Enter')tryUnlock($('pw').value,false)});
+const savedPw=sessionStorage.getItem('jobs-pw');
+if(savedPw) tryUnlock(savedPw,true);
+
 </script>
 </body>
 </html>
